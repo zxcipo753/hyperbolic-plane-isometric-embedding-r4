@@ -1,0 +1,34 @@
+{
+  "title": "A smooth isometric embedding of the complete hyperbolic plane in Euclidean four-space",
+  "doi": "10.5281/zenodo.24865385",
+  "version": "2.0.0",
+  "publication_date": "2026-12-06",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>The complete hyperbolic plane admits a bounded smooth isometric embedding in Euclidean four-space. It extends to a topological embedding of the closed Poincare disk whose restriction to the ideal boundary is a smooth embedded circle. More generally, every smooth metric on the open disk that strictly dominates a round background metric is induced there by a topological embedding of the sphere, smooth on the disk and along its equator. We strengthen the exterior estimate in OpenAI's compact primitive metric addition to any prescribed finite derivative order. A tubular retraction preserves injectivity in each addition, and a locally finite sequence of additions gives smooth convergence on interior compact sets while separating every pair of points on the sphere.</p><p><strong>Author contributions and use of AI</strong></p><p>The project brief for Peiwei Wu and Qian Peng identified the complete-plane question, supplied the closed-surface reference and proposed an exhaustion by annuli. An author checked the citations and estimates in the first version and the smoothness argument against the source manuscripts. Qian Peng is the corresponding author. Codex developed the locally finite construction and the prescribed-order estimates, adapted Kitamura's embedding argument, searched the literature and drafted and revised the manuscript.</p><p>Corresponding author: qianpeng@student.unimelb.edu.au.</p>",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "keywords": [
+    "Hyperbolic plane",
+    "Smooth isometric embeddings",
+    "Noncompact Riemannian surfaces",
+    "Ideal boundary",
+    "Euclidean four-space"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/hyperbolic-plane-isometric-embedding-r4/releases/tag/v2.0.0",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}
