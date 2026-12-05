@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=1.0in,top=0.94in,bottom=0.96in]{geometry}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdfcreator={Tectonic},pdftitle={A C2 isometric embedding of the complete hyperbolic plane in Euclidean four-space},pdfauthor={Peiwei Wu and Qian Peng},pdfsubject={Isometric embeddings of complete Riemannian surfaces},pdfkeywords={hyperbolic plane, isometric embedding, second fundamental form, noncompact surface}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sym}{\operatorname{Sym}^2 T^*}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\met}{\gamma}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{A \(C^2\) isometric embedding of the complete hyperbolic plane in Euclidean four-space}
+\author{\begin{tabular}[t]{c}Peiwei Wu\\[-2pt]{\footnotesize\href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}}\end{tabular}
+\qquad\begin{tabular}[t]{c}Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}}\\[-2pt]{\footnotesize\href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}}\end{tabular}}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The complete hyperbolic plane admits a \(C^2\) isometric embedding in \(\R^4\) that extends to a topological embedding of the closed Poincar\'e disk. We prove a more general statement for smooth metrics on the open disk that strictly dominate a round background metric. The construction applies the closed-surface primitive metric addition of OpenAI and its embedding-preserving form due to Kitamura to a locally finite collection of disks inside a sphere. A pointwise change of the prescribed tensor restores the exact metric after the disk boundaries have been separated. Exterior \(C^2\) estimates give convergence on compact subsets, while a separate separation estimate preserves the topology of the compactified image.
+\end{abstract}
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 53C42. Secondary 53A07.\\
+\textit{Keywords.} Hyperbolic plane, isometric embedding, noncompact surface, second fundamental form.
+
+\section{The complete disk}
+
+Let \(\D=\{u\in\R^2:|u|<1\}\) and \(g_{\rm hyp}=4(1-|u|^2)^{-2}|\dd u|^2\). An isometric embedding here is a topological embedding which is an immersion and preserves the inner product on each tangent space.
+
+\begin{theorem}\label{thm:main}
+There is a \(C^2\) isometric embedding \(f:(\D,g_{\rm hyp})\longrightarrow\R^4\) with a continuous injective extension to \(\overline\D\).
+\end{theorem}
+
+Blanu\v{s}a constructed a smooth realization of the complete plane in six dimensions. Rozendorn obtained a smooth immersion in five. Mirandola and Vit\'orio discuss the four-dimensional immersion question and the distinction from injectivity in \cite[\S1]{MV}. In three dimensions the Hilbert--Efimov obstruction applies at \(C^2\), while Borrelli, Denis, Lazarus, Theilli\`ere and Thibert construct a bounded \(C^1\) embedding by corrugating a compactified disk \cite{BDLTT}.
+
+For immersions, the closed-surface theorem of OpenAI \cite[Theorem 1.1]{OAI} already answers the complete-plane question. Take a closed hyperbolic surface \(\Sigma\) of genus two, its Riemannian universal covering \(\pi:\HH^2\to\Sigma\), and a smooth isometric immersion \(I:\Sigma\to\R^4\). Then \((I\circ\pi)^*\delta_4=\pi^*g_\Sigma=g_{\rm hyp}\). The composite is constant on each deck orbit. Even an embedding of \(\Sigma\), as in Kitamura's closed-surface result \cite{Kit}, has this multiplicity after composition.
+
+The issue for an embedding of the complete disk is to add metric near the ideal boundary without losing the interior derivatives or identifying points in the limit. In the closed-surface construction a primitive addition can move the map on the entire sphere. The available exterior estimate has two derivatives. We keep each finite construction on that sphere and sum the exterior errors on compact subsets of the open disk.
+
+Use stereographic coordinates on the abstract unit sphere \(M=\Sph^2\), so that \(\overline\D\) lies in a single chart. For \(\lambda>0\), take the round embedding \(F_0:M\to\R^3\times\{0\}\) of radius \(\lambda\), and write \(\gamma_0=F_0^*\delta_4\).
+\begin{theorem}\label{thm:disk}
+Let \(g\) be a smooth metric on \(\D\) such that \(h=g-\gamma_0\) is positive definite there. There exists a topological embedding \(F:M\to\R^4\) whose restriction to \(\D\) is \(C^2\) and induces \(g\).
+\end{theorem}
+
+\section{The compact primitive addition}
+
+We specify the compact-manifold result used at each step. Write \(\gamma(F)=F^*\delta_4\) and \(B=B_F\) for the Euclidean second fundamental form. For nonzero tangent vectors \(v,w\), write \(A(v)=B(v,v)\) and \(Z=B(v,w)\). Wherever \(A(v)\ne0\), let
+\[
+ Q_F(v,w)=\inner{A(v)}{A(w)}
+ -\left|Z-\inner{Z}{\widehat{A(v)}}\widehat{A(v)}\right|^2,\qquad \widehat A=A/|A|.
+\]
+This is the algebraic expression in \cite[(3.2)]{OAI}. In particular \(Q_F\) depends continuously on two derivatives of \(F\). For a smooth unit normal \(n\) and a finite list of circles \(C_i\) with smooth transverse-coordinate fields \(Y_i\) defined near them, the requirements are
+\begin{align}
+ A(Y_i)&\ne0,\quad \widehat{A(Y_i)}\ne-n &&\text{on }C_i,\label{eq:curves}\\
+ \inner{A(Y_i)}n&>0,\quad Q_F(Y_i,Y_l)>0 &&\text{on } C_i\cap C_l,\ i\ne l.\label{eq:cross}
+\end{align}
+All ordered pairs are included. A transverse-coordinate field is the second coordinate vector of a phase chart. It need not be transverse to its support circle.
+
+Let the current disk have coordinates \((x,y)\) near its closure, boundary \(C_0\), \(Y_0=\partial_y\), and smooth amplitude \(a\ge0\) positive exactly in the disk. The hypotheses for the primitive are the following.
+\begin{itemize}
+\item \(F\) smoothly embeds the closed surface, \(B_F\) is nowhere the zero tensor, and a smooth global unit normal \(n\) is given.
+\item \(\Hess_{\gamma(F)}x(Y_0,Y_0)>0\) on the closed disk. The listed circles are pairwise transverse with no triple points. The restriction of \(x\) to each later circle has only finitely many critical points in the closed disk.
+\item At a crossing of two later circles in the disk, \(\dd x(Y_i)\) and \(\dd x(Y_l)\) are nonzero. Conditions \eqref{eq:curves} and \eqref{eq:cross} hold for the current and later indices.
+\end{itemize}
+
+Under these hypotheses, \cite[Propositions 3.1 and 7.1, \S8.5]{OAI} and the embedding-preserving primitive addition of \cite[\S4]{Kit} give smooth embeddings \(F_+\) with
+\[
+ \gamma(F_+)=\gamma(F)+a^2\,\dd x\otimes\dd x,\qquad B_{F_+}\ne0
+ \quad\text{as a tensor at each point.}
+\]
+The global \(C^0\) displacement and the \(C^2\) displacement on the exterior of the disk can be made arbitrarily small simultaneously. There is a smooth unit normal \(n_+\) satisfying \eqref{eq:curves} and \eqref{eq:cross} for the later list. We use one detail of its construction. Outside the disk and an arbitrarily thin exterior collar, \(n_+\) is the normalized orthogonal projection of \(n\) to the new normal bundle \cite[\S8.5]{OAI}. The adjustments near crossings inside the disk leave this exterior choice intact.
+
+The role of the positive Hessian is also relevant to injectivity. The leading change of the differential has values in \(P=\operatorname{span}(F_y,F_{yy})^\perp\). The coefficient of \(F_x\) in the tangential component of \(F_{yy}\) is \(\Gamma^x_{yy}=-\Hess_\gamma x(Y_0,Y_0)\ne0\). Thus \(P\) is complementary to the tangent plane. Kitamura's projection along this complement controls local injectivity of the oscillating maps, and uniform closeness separates distant pairs on the compact domain. We use this conclusion for one smooth map at a time.
+
+\section{Preparing a locally finite sequence of metrics}
+
+Write \(\dd x^2=\dd x\otimes\dd x\). We need a sequence fixed before the embeddings are chosen. Independent perturbations of support circles are required by the crossing conditions. Making these perturbations after an exact decomposition can change its sum. We record the compensation explicitly.
+
+\begin{lemma}\label{lem:list}
+There is a sequence \((D_j,x_j,y_j,a_j)_{j\ge1}\) of round coordinate disks \(D_j\Subset\D\) with phases and amplitudes as above. Their closures are locally finite in \(\D\). Set \(\gamma_j=\gamma_0+\sum_{k\le j}a_k^2\dd x_k^2\) on \(M\). Then
+\begin{enumerate}
+\item \(\gamma_j=g\) on a neighborhood of each compact subset of \(\D\) for all sufficiently large \(j\).
+\item \(\Hess_{\gamma_{j-1}}x_j\) is positive definite on \(\overline D_j\).
+\item The circle, critical point and covector conditions in Section 2 hold for every current disk and every finite sublist of later disks.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Take nonnegative \(\rho_i\in C_c^\infty(\D)\) with \(\sum_i\rho_i^2=1\). Choose \(U_i\Subset\D\) containing \(\supp\rho_i\), with locally finite closures. One can start with a cover by overlapping precompact concentric annuli and a central disk, take bumps on this cover and normalize by the square root of their squared sum. Slightly larger annuli and a disk give the \(U_i\). For block \(i\) prescribe the family of comparison metrics
+\begin{equation}\label{eq:path}
+ G_{i,t}=\gamma_0+\left(\sum_{k<i}\rho_k^2+t\rho_i^2\right)h,\qquad 0\le t\le1.
+\end{equation}
+All estimates for this family will be taken on the compact set \(\overline U_i\).
+
+\emph{A finite set of phases in one block.}
+At each point \(p\in\supp\rho_i\), take three covectors \(\ell_r\) in an \(h(p)\)-orthonormal coframe, with directions separated by \(120\) degrees. Their squares form a basis of symmetric two-tensors, and \(h(p)=\tfrac23\sum_r\ell_r^2\). In the disk coordinates \(u\) use
+\[
+ x_r(u)=\ell_r\cdot(u-p)+\tfrac12 L|u-p|^2 .
+\]
+The Christoffel symbols of \eqref{eq:path} are bounded on \(\overline U_i\) uniformly in \(t\). At \(p\) the Hessian matrix is \(L\,\Id-\Gamma\cdot \ell_r\). Choose \(L\) large, and then choose a disk about \(p\) with a slightly larger closed disk in \(U_i\) on which all three Hessians are positive for all \(t\). Shrink again so that the phase squares are a basis throughout the enlarged disk and the coefficient functionals \(q_{\nu r}\) of this basis satisfy \(q_{\nu r}(h)>0\) there. Here \(\nu\) labels the center. A linear second coordinate \(y_r\) complementary to \(\ell_r\) gives a chart on the enlarged disk after shrinking: along each slice \(y_r=\mathrm{constant}\), \(x_r\) is strictly monotone. Keep a finite collection covering \(\supp\rho_i\). All the strict inequalities have positive margins on the closed smaller disks and persist on small enlargements and under small changes of the linear parts.
+
+Choose smooth \(\psi_\nu\ge0\), positive exactly on the chosen disks, such that \(\sum_\nu\psi_\nu^2=1\) near \(\supp\rho_i\). For example, normalize flat positive disk bumps by the square root of their squared sum plus \((1-\chi)^2\), where \(\chi\) is one near \(\supp\rho_i\) and supported in the union of the disks. Fix the \(q_{\nu r}\) using the original phases. A cycle of block \(i\) will have one term for each \((\nu,r)\). At the unperturbed values its amplitude factor is \(\rho_i\psi_\nu\), and its linear operator on the bundle of symmetric tensors is
+\begin{equation}\label{eq:cycle}
+ H\longmapsto\sum_{\nu,r}(\rho_i\psi_\nu)^2 q_{\nu r}(H)\,\dd x_{\nu r}^2
+             =\rho_i^2 H.
+\end{equation}
+Each term extends by zero outside the relevant chart.
+
+\emph{Perturbations and the exact sum.}
+Fix a small positive error tolerance \(e_i\). To make each amplitude factor positive throughout its own disk, replace \(\rho_i\psi_\nu\) by \((\rho_i+b)\psi_\nu\) with \(b>0\) small. Independently dilate each resulting bump about its center by a factor close to one and perturb each phase's linear part. These choices can be made in open parameter intervals or balls. The new factor \(b_j\) is smooth and positive precisely on the new disk. Its closure stays within the enlarged chart. For each such cycle \(c\), its operator
+\[
+ A_{ic}(H)=\sum_{j\text{ in }(i,c)} b_j^2 q_{\nu r}(H)\,\dd x_j^2
+\]
+satisfies \(\norm{A_{ic}-\rho_i^2\Id}_{C^1}<e_i\). Indeed, \eqref{eq:cycle} is the limit in \(C^1\) as the lift, dilations and phase perturbations tend to their original values. Use Euclidean coefficient norms in the given \(u\)-coordinates, extending the compactly supported operators by zero. All individual summands have uniform \(C^1\) bounds for parameters in small bounded neighborhoods of their original choices.
+
+Use \(N_i\) cycles in block \(i\), and define on \(\D\)
+\begin{equation}\label{eq:sum}
+ \overline A_i=\frac1{N_i}\sum_{c=1}^{N_i} A_{ic},
+ \qquad A=\sum_i\overline A_i,\qquad h'=A^{-1}h .
+\end{equation}
+We justify invertibility and the choices of \(e_i,N_i\) below. For a term \(j\) in block \(i\), put
+\begin{equation}\label{eq:amplitudes}
+ a_j=\frac{b_j}{\sqrt{N_i}}\sqrt{q_{\nu r}(h')}.
+\end{equation}
+The radicand will be strictly positive on a neighborhood of the support. Extension by zero gives a smooth function on \(M\). Equation \eqref{eq:sum} then gives the exact identity \(\sum_j a_j^2\dd x_j^2= A(h')=h\) on \(\D\).
+
+\emph{Controlling the intermediate metrics.}
+For block \(i\), let \(J_i=\{k:\overline U_k\cap\overline U_i\ne\varnothing\}\), a finite set, and \(E_i=\sum_{k\in J_i}e_k\). On \(\overline U_i\) we have \(\norm{A-\Id}_{C^1}\le E_i\). For small \(E_i\), inversion of finite matrices and differentiation of \(A^{-1}A=\Id\) give \(\norm{h'-h}_{C^1(\overline U_i)}\le C_i E_i\). Hence all the required \(q_{\nu r}(h')\) are positive on the support neighborhoods in block \(i\).
+
+At the start of cycle \(c+1\), \(0\le c<N_i\), the operator applied to \(h'\) in the metric increment from \(\gamma_0\) is
+\[
+ P=\sum_{k<i}\overline A_k+\frac1{N_i}\sum_{l=1}^{c} A_{il}.
+\]
+It differs from \((\sum_{k<i}\rho_k^2+(c/N_i)\rho_i^2)\Id\) by at most \(E_i\) in \(C^1(\overline U_i)\). The latter operator is uniformly \(C^1\)-bounded for \(0\le c/N_i\le1\). Thus the cycle starts within \(C'_i E_i\) of \(G_{i,c/N_i}\) in that norm. During the cycle at most the fixed number of elementary terms in one cycle are added. The bounds on their operators and on \(h'\) give a further \(C^1\) error of at most \(B_i/N_i\). These constants use only the fixed local data and a fixed upper bound on the small parameter neighborhoods.
+
+On the finitely many closed phase disks in \(U_i\), continuity of the connection in the \(C^1\) metric and compactness of \eqref{eq:path} give a tolerance \(\eta_i>0\) preserving the Hessian margins, also for the permitted phase perturbations. First prescribe a positive upper bound on \(E_i\) ensuring inverse and cone control and \(C'_iE_i<\eta_i/2\). These bounds can be met for every \(i\): for each \(k\) choose \(e_k\) smaller than the \(i\)-th bound divided by \(2|J_i|\) for every \(i\) with \(k\in J_i\). There are only finitely many such \(i\), by symmetry of intersection and compactness of \(\overline U_k\). Now choose \(N_i\) so large that \(B_i/N_i<\eta_i/2\). The operator estimates hold for every cycle in the indicated neighborhoods irrespective of \(N_i\). Thus \eqref{eq:sum} is defined on all of \(\D\), and the required Hessian is positive for the actual metric just before each term.
+
+\emph{Positions of the circles and phases.}
+List the terms in block order, each block being finite. Choose the radii successively within their open intervals. For each previous circle, tangency or coincidence excludes only finitely many radii. Passing through a previous intersection also excludes only finitely many at each stage. The resulting circles are pairwise transverse with no triple points. Fix all radii. For a circle with center \(p_i\) and radius \(r_i\), restriction of \(x_j\) to \(u=p_i+r_i v\), \(|v|=1\), is a constant plus
+\[
+ r_i\big(\ell_j+L_j(p_i-p_j)\big)\cdot v .
+\]
+Choose \(\ell_j\) to avoid the countably many values which make this expression constant. Each restriction has exactly two critical points on the full circle. Choose the linear parts successively, also requiring every pair of phase covectors to be nonparallel at each circle crossing in the intersection of their enlarged charts. For each previous phase and fixed crossing its covector there is nonzero, so the excluded values of \(\ell_j\) form an affine line. A countable union of lines and points has measure zero in its open parameter ball. Since \(Y_i\) spans \(\ker\dd x_i\), the required nonvanishings follow. The choices preserve all earlier strict estimates. Finitely many supports per block and local finiteness of the \(\overline U_i\) give local finiteness of the disks. A slightly larger compact neighborhood of any given compact set meets only finitely many closures, so \eqref{eq:sum}--\eqref{eq:amplitudes} give the asserted eventual metric equality there.
+\end{proof}
+
+\section{Iteration on the sphere}
+
+We now prove Theorem~\ref{thm:disk}. A compact primitive accepts only finitely many later circles. To apply it to the sequence of Lemma~\ref{lem:list}, we keep strict inequalities for \emph{every} pair of unit directions on a neighborhood of \(M\setminus\D\). This one condition accommodates all the unlisted circles sufficiently far out in the disk.
+
+Call the inequalities
+\begin{equation}\label{eq:cap}
+ \inner{B_F(v,v)}n>0,\qquad Q_F(v,w)>0
+\end{equation}
+the exterior conditions, where \(v,w\) range independently over background-unit tangent vectors. For the round sphere take the inward unit normal \(n_0\). Then \(B_{F_0}(v,w)=\lambda^{-1}\gamma_0(v,w)n_0\), and direct substitution gives
+\[
+ Q_{F_0}(v,w)=\lambda^{-2}\gamma_0(v,v)\gamma_0(w,w)>0 .
+\]
+Thus \eqref{eq:cap} initially holds on \(M\). On a compact base set it has a uniform margin by compactness of the unit directions. This also bounds \(|B_F(v,v)|\) from below there. Both inequalities persist under sufficiently small \(C^2\) changes in the immersion when the normal is transported by normalized orthogonal projection.
+
+Suppose that \(F_{j-1}\) smoothly embeds \(M\), induces \(\gamma_{j-1}\), has nowhere-zero second form as a tensor and has a smooth global unit normal. Suppose \eqref{eq:curves}--\eqref{eq:cross} hold for all remaining circles and \eqref{eq:cap} holds outside the interior of a compact \(K_{j-1}\Subset\D\). These statements hold at the initial stage with \(K_0=\varnothing\). Choose a closed disk \(K_j\Subset\D\) with \(K_{j-1}\cup\overline D_j\subset\operatorname{int}K_j\). In the compact primitive list only those later circles meeting \(K_j\); there are finitely many. Lemma~\ref{lem:list} provides the metric and coordinate hypotheses and the inductive assumptions give the others. Choose the collar of \(D_j\) inside \(K_j\). On \(M\setminus\operatorname{int}K_j\) the new normal is the projection of the old one. Taking the exterior \(C^2\) error small therefore preserves \eqref{eq:cap} throughout this compact set. The primitive preserves \eqref{eq:curves}--\eqref{eq:cross} on the selected curves. Each remaining curve or crossing inside \(K_j\) has been included, and outside \(K_j\) all the required inequalities follow from \eqref{eq:cap} by positive homogeneity. This proves the induction, with arbitrary additional upper bounds on the exterior \(C^2\) error and the global \(C^0\) displacement.
+
+Fix a background sphere distance \(d\) of diameter at least one. After \(F_m\) has been chosen, \(m\ge1\), put
+\[
+ s_m=\min_{d(p,q)\ge1/m}|F_m(p)-F_m(q)|>0.
+\]
+This uses injectivity and compactness of the closed set of pairs. At step \(j\) require the \(C^2(M\setminus D_j)\) displacement to be \(<2^{-j}\), and the global \(C^0\) displacement to be less than
+\begin{equation}\label{eq:tail}
+ 2^{-j-3}\min(1,s_1,\ldots,s_{j-1}),
+\end{equation}
+where the minimum is one for \(j=1\). There is a uniform limit \(F\) on \(M\). For \(d(p,q)\ge1/m\), the two displacements in the tail after stage \(m\) sum to less than \(s_m/2\) by \eqref{eq:tail}. Thus \(F(p)\ne F(q)\). The continuous injection of the compact sphere into \(\R^4\) is a homeomorphism onto its image.
+
+On any compact subset of \(\D\), a compact neighborhood meets only finitely many of the closed primitive disks. On that neighborhood every subsequent increment has summable \(C^2\) norm. Consequently \(F\in C^2_{\rm loc}(\D)\). Its induced metric is \(g\) by the eventual metric identity and \(C^1\) convergence. Positivity gives rank two everywhere in \(\D\), completing the proof of Theorem~\ref{thm:disk}.
+
+For Theorem~\ref{thm:main}, stereographic coordinates give \(\gamma_0=4\lambda^2(1+|u|^2)^{-2}|\dd u|^2\). Take \(\lambda=1/2\). Then \(g_{\rm hyp}-\gamma_0>0\) everywhere on \(\D\), and the restriction of the resulting sphere embedding to \(\overline\D\) gives the stated extension. The induced metric is the complete Poincar\'e metric. In particular the radial length out to radius \(r\) is \(\log((1+r)/(1-r))\), and variation of the radial coordinate gives the same lower bound for the length of any path from the origin to that circle. The construction controls precisely two derivatives in the exterior estimates used to pass to the limit.
+
+\section*{Author contributions and use of AI}
+The project brief for Peiwei Wu and Qian Peng identified the complete-plane question, supplied the closed-surface reference and proposed testing an exhaustion by annuli. Qian Peng is the corresponding author. Codex derived the covering observation, developed the locally finite construction, checked its estimates against the cited primitive results, searched the literature and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{BDLTT}
+V. Borrelli, R. Denis, F. Lazarus, M. Theilli\`ere and B. Thibert,
+\textit{The hyperbolic plane in \(\mathbb E^3\)}, International Mathematics Research Notices (2026), rnag257.
+\href{https://doi.org/10.1093/imrn/rnag257}{doi:10.1093/imrn/rnag257}.
+\bibitem{Kit}
+K. Kitamura, \textit{Smooth isometric embeddings of closed orientable surfaces in four-space}, public draft 1, 9 October 2026.
+\href{https://github.com/KitaKen1/smooth-isometric-embeddings-r4/blob/dfd56cb7f1ead21fff0435c0b757cded8245325b/PDF/smooth-isometric-embeddings-r4.pdf}{Manuscript and source record}.
+\bibitem{MV}
+H. Mirandola and F. Vit\'orio, \textit{Global isometric embeddings of multiple warped product metrics into quadrics}, Kodai Math. J. \textbf{38} (2015), 119--134.
+\href{https://doi.org/10.2996/kmj/1426684445}{doi:10.2996/kmj/1426684445}.
+\bibitem{OAI}
+OpenAI, \textit{Smooth isometric immersions of closed surfaces into Euclidean four-space}, preprint dated 23 September 2026.
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Smooth-isometric-immersions-of-closed-surfaces-into-Euclidean-four-space-September-23-2026/paper.pdf}{Manuscript and source record}.
+\end{thebibliography}
+\end{document}
